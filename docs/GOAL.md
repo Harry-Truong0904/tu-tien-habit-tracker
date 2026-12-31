@@ -7,7 +7,7 @@ Tóm tắt kế hoạch gộp tính năng và đồ họa. Cập nhật lần cu
 - Repo local ở nhánh `main`, có remote `origin` và source React 18, TypeScript, Vite, Vitest.
 - Source nằm ở `src/domain`, `src/components`, `src/storage`, `src/styles`.
 - File tham chiếu hành vi: `docs/reference/tu-tien-beta.html`.
-- `package-lock.json` và `.github/workflows/pages.yml` đã được tạo trên nhánh `feat/ci-pages`; chưa push nên chưa có kết quả GitHub Actions.
+- `package-lock.json` và `.github/workflows/pages.yml` đã được tạo, commit và push trên nhánh `feat/ci-pages`.
 - Không cần chờ `tu-tien-beta-repo.zip` để tiếp tục với repo local này. Kế hoạch cũ mô tả một cấu trúc repo khác.
 - Không đổi repo sang public hoặc deploy dữ liệu khi chưa có chủ repo xác nhận.
 
@@ -18,7 +18,7 @@ Tóm tắt kế hoạch gộp tính năng và đồ họa. Cập nhật lần cu
 - `vite.config.ts` dùng base `/tu-tien-habit-tracker/` trong GitHub Actions, giữ `/` local; manifest PWA khai báo tiếng Việt.
 - Cục bộ: 15 test đạt; build local và build với base Pages đạt. `npm audit --omit=dev` báo 0 lỗ hổng production; toàn bộ cây dependency có 9 advisory (6 moderate, 3 critical), chưa xử lý.
 - C0: repo/nhánh đã xác nhận; chưa xuất/khôi phục backup dữ liệu app vì Task 1 không đổi schema. Phải hoàn tất bước này trước task đầu tiên sửa dữ liệu.
-- **C1 chưa đạt:** cần push nhánh để xác minh GitHub Actions; deploy cần chủ repo cấu hình Pages/variable và xác nhận visibility. Chưa có deploy công khai.
+- **C1 đạt phần CI:** GitHub Actions run [53006831711](https://github.com/Harry-Truong0904/tu-tien-habit-tracker/actions/runs/53006831711) đã xanh trên Node 22. Phần Pages vẫn chờ chủ repo cấu hình Pages/`PAGES_ENABLED=true` và xác nhận visibility; chưa có deploy công khai.
 
 ## Quyết định nền và lưu trữ
 
