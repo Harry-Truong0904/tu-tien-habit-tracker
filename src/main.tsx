@@ -1,11 +1,12 @@
-import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
-import './styles/theme.css';
-import './styles/animations.css';
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+import { App } from './ui/App';
+import './ui/fonts.css';
+import './ui/style.css';
+import './ui/skin.css';
+import './ui/motion.css';
+import './ui/theme.css';
+import './ui/palette.css';
+import './ui/backdrop.css';
+import './ui/clean.css';
+createRoot(document.getElementById('root')!).render(<App />);
+if (document.documentElement.dataset.sw && (location.protocol === 'https:' || location.hostname === 'localhost') && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});

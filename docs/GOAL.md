@@ -1,80 +1,60 @@
-# Tu Tiên Beta — Goal Tracker
+# Tu Tiên Beta: Goal Tracker
 
-Tóm tắt kế hoạch gộp tính năng và đồ họa. Cập nhật lần cuối: 31/12/2026.
+Cập nhật: 01/01/2027. Repo: `Harry-Truong0904/tu-tien-habit-tracker`.
 
-## Repo hiện tại đã kiểm tra
+## Hiện trạng
+- `main` có source React khác cấu trúc và giao diện với Beta (3). CI: 15 test và build đạt.
+- PR #1 đã merge. `feat/ci-pages` còn 2 commit chưa vào `main`.
+- Repo đang public (ngày 01/01/2027). Pages chỉ deploy khi `PAGES_ENABLED=true`.
 
-- Repo local ở nhánh `main`, có remote `origin` và source React 18, TypeScript, Vite, Vitest.
-- Source nằm ở `src/domain`, `src/components`, `src/storage`, `src/styles`.
-- File tham chiếu hành vi: `docs/reference/tu-tien-beta.html`.
-- `package-lock.json` và `.github/workflows/pages.yml` đã được tạo trên nhánh `feat/ci-pages`; chưa push nên chưa có kết quả GitHub Actions.
-- Không cần chờ `tu-tien-beta-repo.zip` để tiếp tục với repo local này. Kế hoạch cũ mô tả một cấu trúc repo khác.
-- Không đổi repo sang public hoặc deploy dữ liệu khi chưa có chủ repo xác nhận.
+## Bản đích và đóng băng đồ họa (ưu tiên cao nhất)
+- **Bản đích là Beta (3):** `docs/reference/tu-tien-beta.html`, giống từng byte `Tu Tiên Beta (3).html` ở thư mục gốc.
+- Không sửa trực tiếp file đã minify. Không thay bằng giao diện khác.
+- Chưa có source đầy đủ của Beta (3). Thứ tự lấy source: (a) source đã tạo ra các phần mới, nếu chủ dự án tìm được; (b) nếu không, source trong `tu-tien-beta-repo.zip` (`src/core`, `src/storage`, `src/ui`) rồi dựng lại phần còn thiếu.
+- Giữ nguyên tranh, nhân vật, màu, font, bố cục, tab, hiệu ứng, âm thanh. Không xóa tab hay màn nào. Không nén lại ảnh.
+- Giữ nguyên tính năng Beta đã có (Tam Tu, Đốn Ngộ, Tam Hoa, Tâm Ma, Đan Lô, Bí Cảnh, Độ Kiếp, lịch 12 tuần, sao lưu). Không viết bản trùng.
+- Tính năng mới dùng lại card, nút, font và màu sẵn có.
+- Mỗi PR đính kèm ảnh trước và sau ở 390x844 (5 tab, ngày và đêm, nhập ma). Khác ngoài tính năng mới thì không merge.
 
-## Tiến độ Task 1
+## Quy tắc bắt buộc
+- Dùng cấu trúc của source được chọn làm nền. Với ZIP: logic `src/core`, lưu trữ `src/storage`, giao diện `src/ui`.
+- Viết test trước, thấy fail, rồi mới code.
+- Giữ định dạng dữ liệu của Beta (3): database `tu-tien-beta`, store `save`, key `main`; backup Ngọc Giản Base64 + CRC32. Trường mới phải có mặc định và được validate.
+- Ba nhánh Thể, Pháp, Thần; 5 đại cảnh giới x 9 tầng; không tụt cảnh giới.
+- "Hôm nay" tính theo giờ máy (`toLocaleDateString('sv')`).
+- Chữ tiếng Việt; tôn trọng `prefers-reduced-motion`; nút tối thiểu 44 px.
+- Không thêm thư viện khi chưa hỏi.
+- Mỗi task một nhánh, commit nhỏ, một PR. `npm test && npm run build` phải đạt.
+- Chỗ chưa rõ luật thì dừng và hỏi.
 
-- Đã sửa range không tồn tại `@types/react-dom@^18.3.12` thành bản 18.x có trên npm (`^18.3.7`), tạo lockfile và chạy `npm ci`.
-- Workflow chạy test/build trên Node 22; deploy Pages chỉ được bật khi push lên `main` và repo variable `PAGES_ENABLED=true`.
-- `vite.config.ts` dùng base `/tu-tien-habit-tracker/` trong GitHub Actions, giữ `/` local; manifest PWA khai báo tiếng Việt.
-- Cục bộ: 15 test đạt; build local và build với base Pages đạt. `npm audit --omit=dev` báo 0 lỗ hổng production; toàn bộ cây dependency có 9 advisory (6 moderate, 3 critical), chưa xử lý.
-- C0: repo/nhánh đã xác nhận; chưa xuất/khôi phục backup dữ liệu app vì Task 1 không đổi schema. Phải hoàn tất bước này trước task đầu tiên sửa dữ liệu.
-- **C1 chưa đạt:** cần push nhánh để xác minh GitHub Actions; deploy cần chủ repo cấu hình Pages/variable và xác nhận visibility. Chưa có deploy công khai.
-
-## Quyết định nền và lưu trữ
-
-- Dùng source React hiện tại làm nền; không chép code minify từ file HTML.
-- Giữ database `tt-cultivation-db`, stores `habits`, `checkIns`, `meta`, và key `playerState`.
-- Các hằng số legacy `tu-tien-beta`/`save` chưa phải migration; phải xác minh dữ liệu legacy và có test trước khi dựa vào chúng.
-- Backup hiện tại là `BackupData` version 1 gồm `playerState`, `habits`, `checkIns`. Trường mới phải có mặc định tương thích khi import backup cũ.
-- Không giả định người dùng chưa có dữ liệu. Sao lưu bản hiện tại trước khi đổi schema hoặc triển khai.
-- Giữ ba nhánh Thể, Pháp, Thần và nguyên tắc không tụt cảnh giới.
-
-## Phạm vi gộp
-
-- **Giữ lõi:** check-in công pháp, tiến cảnh giới, Tam Tu/Đốn Ngộ, phong cách mực và sao lưu.
-- **Đưa vào beta:** hoàn tác an toàn, ngừng theo dõi từ ngày mai, lịch sử tuần/tháng, phiên tập trung, Lời Nguyện Tuần.
-- **Để sau:** nhiệm vụ tuần, linh thú, pháp bảo trang bị.
-- **Không đưa sang beta:** cảnh 3D/WebGL, tông môn, đấu trận, chuyển thế, Đan Độc.
-- Task 0 phải liệt kê toàn bộ màn hình/thao tác trong file tham chiếu và đánh dấu **giữ / viết lại / để sau / loại bỏ** để chủ dự án duyệt. Không mặc định chỉ Tam Tu, chuỗi và hiệu ứng mực là các khác biệt.
-- Ghi nguồn/license cho asset hình ảnh; kiểm tra dung lượng, responsive, offline và reduced motion. Không chép bundle hoặc tài sản chưa rõ quyền.
+## Dữ liệu
+Chủ dự án đang chuyển sang dùng thẳng Beta (3). Coi như đã có dữ liệu thật: xuất Ngọc Giản trước mỗi lần cập nhật; bản mới phải đọc được Ngọc Giản của Beta (3).
 
 ## Thứ tự thực hiện
 
-- [ ] **Task 1 — CI và deploy** (`.github/workflows/`, GitHub Actions, lựa chọn GitHub Pages)
-- [ ] **Task 0 — Đối chiếu source với bản tham chiếu** (`feat/sync-live`)
-- [ ] **Task 2 — Hoàn tác check-in** (`feat/undo-checkin`)
-- [ ] **Task 3 — Ngừng theo dõi từ ngày mai** (`feat/stop-tomorrow`)
-- [ ] **Task 4 — Lịch sử theo ngày và nhịp tuần** (`feat/history`)
-- [ ] **Task 5 — Phiên tập trung** (`feat/focus-timer`)
-- [ ] **Task 6 — Lời Nguyện Tuần** (`feat/weekly-vow`)
+### [ ] 1. Dựng source khớp Beta (3) (`feat/sync-live`)
+- Lấy source theo thứ tự ở mục Bản đích.
+- Liệt kê mọi màn và thao tác của Beta (3) mà source chưa có, chờ duyệt rồi mới code.
+- Xong khi: bản build cho hình ảnh và hành vi khớp Beta (3); Ngọc Giản xuất từ Beta (3) nhập được.
 
-## Chốt kiểm tra Go/No-Go
+### [ ] 2. CI và deploy
+- Xong khi: test fail thì không deploy; icon và offline chạy trên iPhone; visibility được chủ repo duyệt.
 
-Không sang bước tiếp theo nếu chốt hiện tại chưa đạt. Ghi rõ người duyệt, ngày và bằng chứng; lỗi thì sửa trong nhánh hiện tại rồi kiểm tra lại.
+### [ ] 3. Phiên tập trung và nghỉ ngắn (`feat/focus-timer`)
+- Tập trung 15 / 25 / 45 phút, nghỉ 5 phút, một phiên mỗi lúc. Lưu thời điểm kết thúc, không đếm bằng biến đếm lùi.
+- Hết giờ thì hỏi trước khi check-in. Không hứa thông báo khi app đóng.
+- Test: tải lại trang, hủy phiên, qua nửa đêm, backup cũ.
 
-- [ ] **C0 — Nền an toàn:** đúng repo/nhánh; backup đã khôi phục thử; DB, backup và file mẫu đã xác nhận.
-- [ ] **C1 — CI sẵn sàng:** lockfile có trong repo; clean install/test/build đạt; CI chặn deploy khi test fail; visibility được duyệt.
-- [ ] **C2 — Chốt phạm vi:** inventory tính năng và đồ họa được duyệt; asset có nguồn/license.
-- [ ] **C3 — Đồng bộ mẫu:** các mục đã duyệt chạy đúng; so sánh bản build ở 390×844; test/build xanh.
-- [ ] **C4 — Tính đúng dữ liệu:** hoàn tác khớp, không nhân thưởng/tụt cảnh giới/lưu dở dang.
-- [ ] **C5 — Ngày và lịch sử:** ranh giới ngày đúng; dữ liệu cũ và backup v1 vẫn đọc/khôi phục được.
-- [ ] **C6 — Timer và lời nguyện:** phục hồi timer đúng sau reload; lời nguyện gắn đúng tuần/năm; backup giữ dữ liệu.
-- [ ] **C7 — Beta:** CI xanh; offline, reduced motion, cuộn, âm thanh và iPhone thật đạt; dùng thử một tuần không mất dữ liệu.
+## Để sau beta đầu
+Hoàn tác check-in, ngừng theo dõi từ ngày mai, lịch sử theo ngày, Lời Nguyện Tuần, bộ đếm tiến độ, nhiệm vụ tuần, linh thú, pháp bảo trang bị. Chỉ làm khi chủ dự án duyệt.
 
-## Quy tắc bắt buộc
-
-- Dùng cấu trúc hiện tại: logic ở `src/domain`, giao diện ở `src/components`, lưu trữ ở `src/storage`; không tự tạo `src/core`, `src/ui` hoặc `saveCodec.ts`.
-- Viết test trước, xác nhận test mới thất bại, rồi mới triển khai.
-- Không đổi database/store/key nếu chưa có migration và kế hoạch khôi phục.
-- Chữ trong app bằng tiếng Việt; tôn trọng `prefers-reduced-motion`; vùng tương tác tối thiểu 44 px.
-- Không thêm thư viện nếu chưa hỏi.
-- Chạy `npm test` và `npm run build` sau mỗi task. Chỉ dùng `npm ci` sau khi tạo và kiểm tra `package-lock.json`.
-- Làm trên nhánh riêng, commit nhỏ (`feat:`, `fix:`, `test:`), mở PR.
+## Không đưa vào
+Cảnh 3D/WebGL, đấu trận, chuyển thế, Đan Độc, tông môn. Ảnh và font phải ghi nguồn và license.
 
 ## Cổng ra beta
-
-- CI xanh; lỗi test/type-check/build chặn deploy.
-- Xuất backup, xóa dữ liệu thử, nhập lại và đối chiếu; backup version 1 cũ vẫn đọc được.
-- Trên Chromium khổ 390×844 và iPhone thật: cài Home Screen, offline, âm thanh, cuộn, reduced motion.
-- Cập nhật bản đang dùng không mất dữ liệu; dùng liên tục một tuần không có lỗi làm mất dữ liệu.
-- Xác nhận quyền truy cập và visibility trước deploy Pages; không công khai repo khi chưa được đồng ý.
+- [ ] Đồ họa khớp bản tham chiếu.
+- [ ] CI xanh.
+- [ ] Xuất Ngọc Giản, xóa dữ liệu thử, nhập lại, đối chiếu khớp.
+- [ ] Chromium 390x844 và iPhone thật: Home Screen, offline, âm thanh, cuộn, reduced motion.
+- [ ] Cập nhật bản đang dùng không mất dữ liệu.
+- [ ] Dùng một tuần không mất dữ liệu.

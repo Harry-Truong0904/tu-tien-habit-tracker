@@ -1,0 +1,31 @@
+/* card và thanh đầu luôn là giấy; nền phía sau đổi theo tab và giờ */
+:root { color-scheme: light; --ink: #1f2226; --ink-2: #3a3f45; --card: #fbf7ec; --paper: #f4efe2; --peak: #8fa1ab; --peak-2: #b8c4c9; }
+:root[data-tab='0'] { --bg-day: #cfdbe2; --bg-night: #17233d; }
+:root[data-tab='1'] { --bg-day: #cfdcc2; --bg-night: #112820; }
+:root[data-tab='2'] { --bg-day: #e3c2ad; --bg-night: #3a1a14; }
+:root[data-tab='3'] { --bg-day: #e6d3a6; --bg-night: #33240f; }
+:root[data-tab='4'] { --bg-day: #d3c7da; --bg-night: #1d0f26; }
+:root { --bg: var(--bg-day); --on-bg: #1f2226; }
+:root[data-sky='night'] { --bg: var(--bg-night); --on-bg: #f1ead8; }
+body { background-color: var(--bg); color: var(--on-bg); transition: background-color 1s, color 1s; }
+.card, .panel, .top, nav, .modal .card { color: var(--ink); }
+.modal.rite { color: #f4efe2; }
+main > small, main > .title, main > p { color: var(--on-bg); }
+main > small { font-size: 14px; }
+main > button { background: var(--card); }
+:root[data-sky='night'] main > .title::before, :root[data-sky='night'] main > .title::after { filter: invert(.9); }
+.sky { display: flex; flex-direction: column; align-items: center; padding: 2px 6px; min-width: 52px; line-height: 1.1; }
+.sky small { font-size: 10px; }
+/* cảnh đêm: trăng mờ dần vào, các lớp trước ngả lạnh */
+.scene { background: var(--bg); }
+.scene .layer, .scene #cultivator img { transition: filter 1s, opacity 1s; }
+.scene .night { opacity: 0; }
+:root[data-sky='night'] .scene .night { opacity: 1; }
+:root[data-sky='night'] .scene .layer:not(.night):not(.back) { filter: brightness(.58) saturate(.8) hue-rotate(8deg); }
+:root[data-sky='night'] .scene #cultivator img { filter: brightness(.86); }
+.scene .layer.back, .scene .layer.night { -webkit-mask: linear-gradient(#000 68%, transparent 96%); mask: linear-gradient(#000 68%, transparent 96%); }
+/* tiến độ ngày: linh quang quanh tu sĩ sáng dần */
+.scene::before { display: none; }
+.scene.day0 .aura { opacity: .18; }
+.scene.day1 .aura { opacity: .5; }
+.scene.day2 .aura { opacity: .85; inset: -10% -14%; }

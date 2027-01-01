@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light;
+  --paper: #f4efe2;
+  --card: #fbf7ec;
+  --ink: #1f2226;
+  --ink-2: #3a3f45;
+  --peak: #8fa1ab;
+  --peak-2: #b8c4c9;
+  --gold: #c5a059;
+  --gold-2: #e3c57a;
+  --seal: #b84a39;
+  --the: #c44d34;
+  --phap: #2e9c8c;
+  --than: #6a54a8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #1c1e20;
+    --card: #27292b;
+    --ink: #f1ead8;
+    --ink-2: #cfc8b7;
+    --peak: #52646d;
+    --peak-2: #3a484f;
+  }
+}
