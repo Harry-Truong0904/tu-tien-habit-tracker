@@ -1,6 +1,5 @@
 node_modules/
 dist/
+standalone.html
+*.log
 .DS_Store
-*.local
-.env
-.env.*

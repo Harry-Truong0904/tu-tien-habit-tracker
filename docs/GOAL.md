@@ -4,7 +4,7 @@ Tóm tắt kế hoạch gộp tính năng và đồ họa. Cập nhật lần cu
 
 ## Repo hiện tại đã kiểm tra
 
-- Repo local ở nhánh `main`, có remote `origin` và source React 18, TypeScript, Vite, Vitest.
+- Repo có remote `origin` và source React 18, TypeScript, Vite, Vitest; task CI đang làm trên nhánh `feat/ci-pages`.
 - Source nằm ở `src/domain`, `src/components`, `src/storage`, `src/styles`.
 - File tham chiếu hành vi: `docs/reference/tu-tien-beta.html`.
 - `package-lock.json` và `.github/workflows/pages.yml` đã được tạo, commit và push trên nhánh `feat/ci-pages`.
@@ -17,7 +17,7 @@ Tóm tắt kế hoạch gộp tính năng và đồ họa. Cập nhật lần cu
 - Workflow chạy test/build trên Node 22; deploy Pages chỉ được bật khi push lên `main` và repo variable `PAGES_ENABLED=true`.
 - `vite.config.ts` dùng base `/tu-tien-habit-tracker/` trong GitHub Actions, giữ `/` local; manifest PWA khai báo tiếng Việt.
 - Cục bộ: 15 test đạt; build local và build với base Pages đạt. `npm audit --omit=dev` báo 0 lỗ hổng production; toàn bộ cây dependency có 9 advisory (6 moderate, 3 critical), chưa xử lý.
-- C0: repo/nhánh đã xác nhận; chưa xuất/khôi phục backup dữ liệu app vì Task 1 không đổi schema. Phải hoàn tất bước này trước task đầu tiên sửa dữ liệu.
+- **C0 đạt (01/01/2027):** người dùng xác nhận không có dữ liệu hiện tại cần giữ; không cần backup/migration cho task tiếp theo.
 - **C1 đạt phần CI:** GitHub Actions run [53006831711](https://github.com/Harry-Truong0904/tu-tien-habit-tracker/actions/runs/53006831711) đã xanh trên Node 22. Phần Pages vẫn chờ chủ repo cấu hình Pages/`PAGES_ENABLED=true` và xác nhận visibility; chưa có deploy công khai.
 
 ## Quyết định nền và lưu trữ
@@ -52,14 +52,22 @@ Tóm tắt kế hoạch gộp tính năng và đồ họa. Cập nhật lần cu
 
 Không sang bước tiếp theo nếu chốt hiện tại chưa đạt. Ghi rõ người duyệt, ngày và bằng chứng; lỗi thì sửa trong nhánh hiện tại rồi kiểm tra lại.
 
-- [ ] **C0 — Nền an toàn:** đúng repo/nhánh; backup đã khôi phục thử; DB, backup và file mẫu đã xác nhận.
+- [x] **C0 — Nền an toàn:** repo/nhánh, DB, backup và file mẫu đã xác nhận; người dùng xác nhận không có dữ liệu cần giữ.
 - [ ] **C1 — CI sẵn sàng:** lockfile có trong repo; clean install/test/build đạt; CI chặn deploy khi test fail; visibility được duyệt.
-- [ ] **C2 — Chốt phạm vi:** inventory tính năng và đồ họa được duyệt; asset có nguồn/license.
+- [x] **C2 — Chốt phạm vi (01/01/2027):** người dùng duyệt inventory và danh sách giữ/để sau/loại dưới đây.
 - [ ] **C3 — Đồng bộ mẫu:** các mục đã duyệt chạy đúng; so sánh bản build ở 390×844; test/build xanh.
 - [ ] **C4 — Tính đúng dữ liệu:** hoàn tác khớp, không nhân thưởng/tụt cảnh giới/lưu dở dang.
 - [ ] **C5 — Ngày và lịch sử:** ranh giới ngày đúng; dữ liệu cũ và backup v1 vẫn đọc/khôi phục được.
 - [ ] **C6 — Timer và lời nguyện:** phục hồi timer đúng sau reload; lời nguyện gắn đúng tuần/năm; backup giữ dữ liệu.
 - [ ] **C7 — Beta:** CI xanh; offline, reduced motion, cuộn, âm thanh và iPhone thật đạt; dùng thử một tuần không mất dữ liệu.
+
+### Phạm vi C2 đã duyệt
+
+- **Giữ/viết lại:** check-in và quản lý công pháp; tiến độ/chuỗi và Tam Tu; thống kê tuần/lịch sử; sao lưu/khôi phục; hiệu ứng mực và phong cách thủy mặc 2D.
+- **Cân nhắc lấy từ Ngộ Đạo:** bộ đếm tiến độ nhiệm vụ và timer tập trung/nghỉ ngắn; chỉ đưa vào nếu hỗ trợ trực tiếp thói quen.
+- **Để sau:** Bí Cảnh, Chế Tác/công trình, cửa hàng/vật phẩm, Tâm Ma, luyện đan, pháp bảo, tông môn/nhiệm vụ truyện, tower và khu vực phụ khác.
+- **Loại khỏi beta:** combat/cảnh WebGL-Three.js, đấu trận, chuyển thế, Đan Độc; không chép nguyên bundle.
+- Chỉ dùng ảnh/font khi xác minh được nguồn và license.
 
 ## Quy tắc bắt buộc
 
